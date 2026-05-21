@@ -1,6 +1,6 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
-import { pathToRoot } from "../util/path"
+import { joinSegments, pathToRoot } from "../util/path"
 
 const AnimalCrossingHero: QuartzComponent = ({
   fileData,
@@ -18,10 +18,10 @@ const AnimalCrossingHero: QuartzComponent = ({
         <h1 class="ac-hero-title">{cfg?.pageTitle ?? "莫莫绵的博客"}</h1>
         <p class="ac-hero-description">个人技术博客，记录学习与思考</p>
         <div class="ac-hero-actions">
-          <a href={`${baseDir}posts/`} class="ac-button ac-button-primary">
+          <a href={baseDir} class="ac-button ac-button-primary">
             浏览文章
           </a>
-          <a href={`${baseDir}tags/`} class="ac-button ac-button-secondary">
+          <a href={joinSegments(baseDir, "tags")} class="ac-button ac-button-secondary">
             探索标签
           </a>
         </div>
