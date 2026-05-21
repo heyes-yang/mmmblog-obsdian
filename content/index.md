@@ -1,10 +1,8 @@
 ---
 title: "莫莫绵的博客"
 description: "个人技术博客，记录学习与思考"
+cssclasses:
+  - animal-crossing-home
 ---
 
-# 欢迎来到莫莫绵的博客
-
 这里记录我的技术学习与思考。
-
-<!-- 后续文章将通过 `/content` 下的 Markdown 文件自动生成 -->
