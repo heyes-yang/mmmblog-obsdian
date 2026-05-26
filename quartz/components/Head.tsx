@@ -1,3 +1,12 @@
+/* ==========================================================================
+   Head — 页面 <head> 标签
+   ==========================================================================
+   功能：生成 HTML <head> 中的 meta 标签、标题、CSS/JS 引用、
+         SEO 信息（og:title, twitter:card 等）
+   配置：标题后缀、SEO 等通过 quartz.config.ts 配置
+         字体来源/CDN 也在 quartz.config.ts 的 theme 中控制
+   注意：一般不需要直接修改此文件，相关配置在 quartz.config.ts
+   ========================================================================== */
 import { i18n } from "../i18n"
 import { FullSlug, getFileExtension, joinSegments, pathToRoot } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"

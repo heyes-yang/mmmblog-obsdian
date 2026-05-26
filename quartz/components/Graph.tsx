@@ -1,3 +1,23 @@
+/* ==========================================================================
+   Graph — 知识图谱
+   ==========================================================================
+   渲染位置：右侧栏（right，视频头像下方）
+   功能：显示当前文章与其他文章之间的链接关系图
+         点击展开按钮可查看全局图谱
+
+   配置项（在 quartz.layout.ts 中调用时设置）：
+   - localGraph（当前文章的关系图）:
+     - depth: 1        → 显示几层关联（1=直接链接）
+     - scale: 1.1      → 缩放比例
+     - repelForce: 0.5 → 节点排斥力（越大节点越分散）
+     - centerForce: 0.3 → 向心力（越大越向中心聚集）
+     - linkDistance: 30 → 连线长度
+     - fontSize: 0.6   → 标签字号
+     - showTags: true   → 是否显示标签
+     - drag: true / zoom: true → 是否允许拖拽/缩放
+     - removeTags: []   → 要从图中排除的标签
+   - globalGraph（全部文章的关系图）：参数同上
+   ========================================================================== */
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 // @ts-ignore
 import script from "./scripts/graph.inline"

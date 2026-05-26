@@ -1,17 +1,29 @@
 @use "./base.scss";
 
-/* ===== 动森主题变量 ===== */
+/* ========================================================================
+   动森主题变量
+   ========================================================================
+   修改指引：在此处调整博客的主题色、圆角、阴影、字体等全局样式。
+   - 浅色/深色模式分别定义在 :root 和 :root[saved-theme="dark"] 中
+   - 修改后自动应用到全站所有引用这些变量的地方
+   ======================================================================== */
 :root {
-  --ac-leaf-green: #7ba89c;
-  --ac-sky-blue: #a8d8ea;
-  --ac-cherry-pink: #f4a0b5;
-  --ac-cream: #f7f3ee;
-  --ac-wood-brown: #c4a882;
-  --ac-wood-dark: #8b7355;
-  --ac-border-radius: 20px;
-  --ac-shadow: 0 8px 32px rgba(123, 168, 156, 0.15);
+  /* 主色调 */
+  --ac-leaf-green: #7ba89c;    /* 叶子绿 — 主色，用于标题下划线、选中色、hr */
+  --ac-sky-blue: #a8d8ea;      /* 天空蓝 — hero 区域背景渐变色 */
+  --ac-cherry-pink: #f4a0b5;   /* 樱花粉 — hero 副标题 */
+  --ac-cream: #f7f3ee;         /* 奶油白 — 页面背景色基色 */
+  --ac-wood-brown: #c4a882;    /* 木纹棕 — 边框色、滚动条悬停色 */
+  --ac-wood-dark: #8b7355;     /* 深木纹 — hero 地面颜色 */
+
+  /* 布局圆角与阴影 */
+  --ac-border-radius: 20px;    /* 卡片圆角（侧边栏、文章区） */
+  --ac-shadow: 0 8px 32px rgba(123, 168, 156, 0.15);  /* 卡片阴影 */
+
+  /* 手写字体（仅首页语录标题等少数地方使用） */
   --ac-font-handwrite: "Dancing Script", cursive;
 
+  /* 标题字体（覆盖 quartz 的 titleFont） */
   --titleFont: "Zen Maru Gothic", "Noto Sans SC", system-ui, sans-serif;
 }
 
@@ -25,7 +37,14 @@
   --ac-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
-/* ===== 全局圆润化 ===== */
+/* ========================================================================
+   全局圆润化 — 卡片、侧边栏、文章区
+   ========================================================================
+   修改指引：
+   - .sidebar > *  → 控制左右侧边栏内所有组件卡片的样式
+   - .center > article → 控制中间文章正文的卡片样式
+   - 调整 border-radius / padding / background 改变卡片外观
+   ======================================================================== */
 body {
   background-image:
     radial-gradient(circle at 20% 50%, rgba(123, 168, 156, 0.03) 0%, transparent 50%),
@@ -57,11 +76,25 @@ a.internal {
   padding: 0.1rem 0.3rem;
 }
 
-/* ===== 首页内容区域特殊样式 ===== */
-body[data-slug="index"] .center > .page-header {
-  margin-top: 0;
+/* ========================================================================
+   页面头部间距 — 与左侧栏顶部的"莫莫绵的博客"保持齐平
+   ========================================================================
+   默认 $topSpacing = 6rem，与左侧栏 padding-top 保持一致。
+   仅桌面端生效，手机端归零。
+   ======================================================================== */
+@media (min-width: 800px) {
+  .page > #quartz-body .page-header {
+    margin-top: 6rem;
+  }
 }
 
+/* ========================================================================
+   首页最新文章网格（仅在 data-slug="index" 首页生效）
+   ========================================================================
+   修改指引：
+   - grid-template-columns 控制卡片列数（auto-fill + minmax 自适应）
+   - .recent-li 控制单张卡片样式（背景、边框、悬停动画）
+   ======================================================================== */
 body[data-slug="index"] .recent-notes {
   margin-top: 2rem;
 }
@@ -122,7 +155,16 @@ body[data-slug="index"] .recent-notes .recent-li .meta {
   opacity: 0.6;
 }
 
-/* ===== 全局动森细节 ===== */
+/* ========================================================================
+   全局动森细节 — 标题、侧边栏标题、滚动条、分隔线、选中色
+   ========================================================================
+   修改指引：此区域为纯装饰性样式，可按需增删
+   - .page-title           → 左/右侧边栏顶部的博客标题
+   - .sidebar h2           → 侧边栏内小标题（如"概览""目录"）
+   - ::-webkit-scrollbar   → 自定义滚动条外观（仅 WebKit 浏览器）
+   - hr                    → 分隔线渐变效果
+   - ::selection           → 文字选中时的背景色
+   ======================================================================== */
 .page-title {
   font-family: var(--headerFont);
   font-size: 1.4rem !important;
@@ -183,3 +225,120 @@ hr {
 ::selection {
   background: color-mix(in srgb, var(--ac-leaf-green) 40%, transparent);
 }
+
+/* ==========================================================================
+   顶部固定语录条占位
+   ==========================================================================
+   当 .quotes-banner 使用 position: fixed 固定在顶部时，
+   页面内容需要 padding-top 才能显示在语录条下方。
+   如果修改了 quotes-banner 的高度，同步修改此值。
+   ========================================================================== */
+.page {
+  padding-top: 76px;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   视频头像大小 — 与知识图谱画布（250px）保持视觉一致
+   ========================================================================== */
+.video-profile {
+  max-width: 275px;
+  margin-inline: auto;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   "我的思考" 模块 — 在笔记末尾使用
+   ==========================================================================
+   用法：在笔记末尾写：
+     ## 我的思考
+     > [!思考]
+     > 你的想法内容...
+   ========================================================================== */
+.callout[data-callout="思考"] {
+  --color: var(--ac-cherry-pink, #f4a0b5);
+  --border: color-mix(in srgb, var(--ac-cherry-pink, #f4a0b5) 40%, transparent);
+  --bg: color-mix(in srgb, var(--ac-cherry-pink, #f4a0b5) 10%, var(--light));
+  border-radius: 16px;
+  margin-top: 2rem;
+}
+
+.callout[data-callout="思考"] .callout-title {
+  gap: 8px;
+  font-size: 1.1rem;
+}
+
+.callout[data-callout="思考"] .callout-title .callout-title-inner {
+  font-weight: 700;
+}
+
+.callout[data-callout="思考"] .callout-icon {
+  display: none;  /* 用文字代替图标 */
+}
+
+.callout[data-callout="思考"] .callout-title::before {
+  content: "💭";
+  font-size: 1.2rem;
+}
+
+/* 没写 callout 但写了 ## 我的思考 的情况，给后面的内容加特殊样式 */
+h2:has(+ .callout[data-callout="思考"]) {
+  color: var(--ac-cherry-pink, #f4a0b5);
+  margin-top: 3rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid color-mix(in srgb, var(--ac-cherry-pink, #f4a0b5) 30%, transparent);
+}
+
+/* ==========================================================================
+   手机端适配（≤800px）
+   ========================================================================== */
+@media (max-width: 800px) {
+  /* 顶部语录条缩小 */
+  .quotes-banner {
+    height: 50px !important;
+  }
+  .page {
+    padding-top: 50px;
+  }
+
+  /* 右侧栏：竖排，避免水平挤压 */
+  .page > #quartz-body .sidebar.right {
+    flex-direction: column;
+    & > * {
+      max-height: none;
+      flex: none;
+    }
+  }
+
+  /* 视频头像缩小 */
+  .video-profile {
+    max-width: 100px;
+  }
+
+  /* 图谱画布缩小 */
+  .graph .graph-outer {
+    height: 150px;
+  }
+
+  /* 文章卡片内边距缩小 */
+  .center > article {
+    padding: 1rem;
+  }
+
+  /* Hero 区域缩小 */
+  .animal-crossing-hero {
+    padding: 1.5rem 1rem 2.5rem !important;
+  }
+  .ac-hero-title {
+    font-size: 2rem !important;
+  }
+  .ac-hero-description {
+    font-size: 0.95rem !important;
+  }
+
+  /* 首页最新文章：移动端单列 */
+  body[data-slug="index"] .recent-notes .recent-ul {
+    grid-template-columns: 1fr;
+  }
+}
+

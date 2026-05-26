@@ -14,9 +14,8 @@ const AnimalCrossingHero: QuartzComponent = ({
     <div class={classNames(displayClass, "animal-crossing-hero")}>
       <div class="ac-hero-leaves" aria-hidden="true" />
       <div class="ac-hero-content">
-        <p class="ac-hero-subtitle">~ 欢迎来到 ~</p>
-        <h1 class="ac-hero-title">{cfg?.pageTitle ?? "莫莫绵的博客"}</h1>
-        <p class="ac-hero-description">个人技术博客，记录学习与思考</p>
+        <h1 class="ac-hero-title">{cfg?.pageTitle ?? "莫莫绵的庄园"}</h1>
+        <p class="ac-hero-description">我的第二大脑，目标是赛博永生</p>
         <div class="ac-hero-actions">
           <a href={baseDir} class="ac-button ac-button-primary">
             浏览文章

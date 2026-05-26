@@ -1,3 +1,15 @@
+/* ==========================================================================
+   TableOfContents — 文章目录
+   ==========================================================================
+   渲染位置：右侧栏（right，知识图谱下方，桌面端仅显示）
+   功能：自动提取文章中的所有标题（h1-h6），生成可点击的目录树
+         支持折叠/展开、滚动高亮当前章节
+
+   配置项（在 quartz.layout.ts 中调用时设置）：
+   - layout: "modern" | "legacy"
+     "modern" → 带折叠按钮和滚动高亮的现代样式
+     "legacy" → 基于 <details> 的传统样式（更简洁）
+   ========================================================================== */
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import legacyStyle from "./styles/legacyToc.scss"
 import modernStyle from "./styles/toc.scss"

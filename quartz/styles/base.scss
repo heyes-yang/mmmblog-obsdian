@@ -159,9 +159,16 @@ a {
   }
 }
 
+/* ==========================================================================
+   页面整体布局 — CSS Grid 三栏结构
+   ==========================================================================
+   此处定义整个页面的网格骨架。三个断点（mobile/tablet/desktop）控制
+   不同屏幕宽度下的排列方式。具体行列宽度在 variables.scss 中配置。
+   ========================================================================== */
 .page {
-  max-width: calc(#{map.get($breakpoints, desktop)} + 300px);
-  margin: 0 auto;
+  max-width: calc(#{map.get($breakpoints, desktop)} + 300px);  /* 页面最大宽度 */
+  margin: 0 auto;                                               /* 水平居中 */
+
   & article {
     & > h1 {
       font-size: 2rem;
@@ -189,6 +196,7 @@ a {
   }
 
   & > #quartz-body {
+    /* CSS Grid 布局 — 行列定义见 variables.scss 中的三套网格配置 */
     display: grid;
     grid-template-columns: #{map.get($desktopGrid, templateColumns)};
     grid-template-rows: #{map.get($desktopGrid, templateRows)};
@@ -219,13 +227,13 @@ a {
     }
 
     & .sidebar {
-      gap: 1.2rem;
-      top: 0;
+      gap: 1.2rem;             /* 侧边栏内组件间距 */
+      top: 0;                  /* sticky 吸附位置 */
       box-sizing: border-box;
-      padding: $topSpacing 2rem 2rem 2rem;
+      padding: $topSpacing 2rem 2rem 2rem;  /* 上: $topSpacing(6rem) 左右:2rem 下:2rem */
       display: flex;
-      height: 100vh;
-      position: sticky;
+      height: 100vh;           /* 侧栏占满视口高度 */
+      position: sticky;        /* 滚动时吸附在 top 处 */
     }
 
     & .sidebar.left {

@@ -1,3 +1,15 @@
+/* ==========================================================================
+   Breadcrumbs — 面包屑导航
+   ==========================================================================
+   渲染位置：.page-header > .popover-hint（文章标题上方，beforeBody）
+   功能：根据文件路径生成面包屑导航，帮助用户定位当前页面位置
+
+   配置项（在 quartz.layout.ts 中调用时设置）：
+   - spacerSymbol: "❯"    → 分隔符，可换成 "/" ">" "·" 等
+   - rootName: "Home"     → 首页显示的名称，可改成 "主页" "首页"
+   - resolveFrontmatterTitle: true → 是否读取文件夹的 Frontmatter 标题
+   - showCurrentPage: true → 是否在面包屑末尾显示当前页面名
+   ========================================================================== */
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import breadcrumbsStyle from "./styles/breadcrumbs.scss"
 import { FullSlug, SimpleSlug, resolveRelative, simplifySlug } from "../util/path"
@@ -10,22 +22,10 @@ type CrumbData = {
 }
 
 interface BreadcrumbOptions {
-  /**
-   * Symbol between crumbs
-   */
-  spacerSymbol: string
-  /**
-   * Name of first crumb
-   */
-  rootName: string
-  /**
-   * Whether to look up frontmatter title for folders (could cause performance problems with big vaults)
-   */
-  resolveFrontmatterTitle: boolean
-  /**
-   * Whether to display the current page in the breadcrumbs.
-   */
-  showCurrentPage: boolean
+  spacerSymbol: string       /* 面包屑之间的分隔符号 */
+  rootName: string           /* 首页（根目录）显示的名称 */
+  resolveFrontmatterTitle: boolean  /* 是否读取文件夹的 Frontmatter 标题 */
+  showCurrentPage: boolean   /* 是否在末尾显示当前页面名称 */
 }
 
 const defaultOptions: BreadcrumbOptions = {

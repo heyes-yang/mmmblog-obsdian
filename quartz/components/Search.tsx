@@ -1,3 +1,13 @@
+/* ==========================================================================
+   Search — 搜索框
+   ==========================================================================
+   渲染位置：左侧栏（PageTitle 下方，left 区域）
+   功能：全站内容搜索，支持实时搜索预览
+
+   配置项（在 quartz.layout.ts 中调用时设置）：
+   - enablePreview: true  → 搜索结果显示内容预览
+                  false → 仅显示标题列表
+   ========================================================================== */
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import style from "./styles/search.scss"
 // @ts-ignore

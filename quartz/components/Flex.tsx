@@ -1,3 +1,28 @@
+/* ==========================================================================
+   Flex — 弹性布局容器
+   ==========================================================================
+   功能：将多个组件排列在一行/一列中，支持 flex 布局参数
+   使用示例（在 quartz.layout.ts 中）：
+   Component.Flex({
+     components: [
+       { Component: Component.Search(), grow: true },
+       { Component: Component.Darkmode() },
+     ],
+   })
+
+   配置项：
+   - direction: "row" | "column" → 排列方向
+   - wrap: "nowrap" | "wrap"     → 是否换行
+   - gap: "1rem"                 → 间距
+   - components: 数组，每个元素可配置：
+     - Component: 要渲染的组件
+     - grow: true → 该组件是否撑满剩余空间
+     - shrink: true/false → 是否允许收缩
+     - basis: "auto" → flex-basis
+     - order: 0 → 排列顺序
+     - align: "center" | "start" | "end" | "stretch" → 垂直对齐
+     - justify: "center" | "start" | "end" | "between" | "around" → 水平对齐
+   ========================================================================== */
 import { concatenateResources } from "../util/resources"
 import { classNames } from "../util/lang"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"

@@ -1,3 +1,10 @@
+/* ==========================================================================
+   PageTitle — 博客标题
+   ==========================================================================
+   渲染位置：左侧栏顶部（left 区域的第一项）
+   功能：显示博客名称，点击跳转到首页
+   配置：标题文字在 quartz.config.ts 的 pageTitle 中设置
+   ========================================================================== */
 import { pathToRoot } from "../util/path"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"

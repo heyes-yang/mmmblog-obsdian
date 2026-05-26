@@ -1,3 +1,15 @@
+/* ==========================================================================
+   ContentMeta — 文章元信息（日期 + 阅读时间）
+   ==========================================================================
+   渲染位置：.page-header > .popover-hint（文章标题下方，beforeBody）
+   功能：显示文章的发布日期和预估阅读时间
+
+   配置项（在 quartz.layout.ts 中调用时设置）：
+   - showReadingTime: true  → 显示阅读时间估算
+                    false → 隐藏阅读时间
+   - showComma: true        → 日期和时间之间用逗号分隔
+             false        → 不用分隔
+   ========================================================================== */
 import { Date, getDate } from "./Date"
 import { QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import readingTime from "reading-time"
@@ -7,11 +19,8 @@ import { JSX } from "preact"
 import style from "./styles/contentMeta.scss"
 
 interface ContentMetaOptions {
-  /**
-   * Whether to display reading time
-   */
-  showReadingTime: boolean
-  showComma: boolean
+  showReadingTime: boolean   /* 是否显示阅读时间 */
+  showComma: boolean         /* 是否用逗号分隔日期和阅读时间 */
 }
 
 const defaultOptions: ContentMetaOptions = {

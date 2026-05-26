@@ -24,6 +24,8 @@ import Comments from "./Comments"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
 import AnimalCrossingHero from "./AnimalCrossingHero"
+import VideoProfile from "./VideoProfile"
+import Quotes from "./Quotes"
 
 export {
   ArticleTitle,
@@ -52,4 +54,6 @@ export {
   Flex,
   ConditionalRender,
   AnimalCrossingHero,
+  VideoProfile,
+  Quotes,
 }

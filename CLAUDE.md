@@ -26,6 +26,13 @@ npm test
 
 # 快速构建 + 预览（开发时最常用）
 npx quartz build --serve
+
+# 重启服务（先停止旧进程再启动，Windows 用）
+./restart.bat
+
+# 如果端口被占用，手动杀掉进程
+netstat -ano | findstr :8080   # 查看 PID
+taskkill /PID <进程号> /F      # 杀掉进程
 ```
 
 - Node.js >= 22
@@ -55,6 +62,11 @@ quartz/           ← 框架核心
 quartz.config.ts  ← 站点配置（标题、主题、插件、分析等）
 quartz.layout.ts  ← 页面布局配置（组件位置）
 ```
+
+## 自定义组件
+
+- **VideoProfile** (`quartz/components/VideoProfile.tsx`): 首页右侧栏顶部的视频头像，显示 `content/images/` 下的视频文件
+- **Quotes** (`quartz/components/Quotes.tsx`): 首页顶部的语录滚动条，从 `content/语录.md` 读取以空行分隔的语录，每 10 秒自动切换
 
 ## 配置体系
 

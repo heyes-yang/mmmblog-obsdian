@@ -39,7 +39,7 @@ export default {
       createdWith: "Created with",
     },
     graph: {
-      title: "关系图谱",
+      title: "知识图谱",
     },
     recentNotes: {
       title: "最近的笔记",

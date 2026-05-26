@@ -1,3 +1,20 @@
+/* ==========================================================================
+   Explorer — 文件目录树
+   ==========================================================================
+   渲染位置：左侧栏（left）
+   功能：显示 content/ 下的所有 Markdown 文件，按文件夹/文件结构排列
+         支持折叠/展开文件夹、搜索过滤
+
+   配置项（在 quartz.layout.ts 中调用时设置）：
+   - title: "概览"          → 目录树标题
+   - folderDefaultState: "collapsed" | "open"  → 文件夹默认是折叠还是展开
+   - folderClickBehavior: "collapse" | "link"  → 点击文件夹是折叠还是跳转
+   - useSavedState: true    → 是否记住用户的折叠/展开状态
+   - sortFn                 → 排序函数（默认文件夹在前，按字母排序）
+   - filterFn               → 过滤函数（默认过滤掉 tags 文件夹）
+   - mapFn                  → 映射函数（对每个节点做额外处理）
+   - order: ["filter", "map", "sort"] → 处理顺序
+   ========================================================================== */
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import style from "./styles/explorer.scss"
 

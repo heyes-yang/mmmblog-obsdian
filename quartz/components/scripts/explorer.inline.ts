@@ -195,6 +195,15 @@ async function setupExplorer(currentSlug: FullSlug) {
       }
     }
 
+    /* 扁平化 04_Knowledge 节点：将其子目录提升到侧栏根级别 */
+    const knowledgeNode = trie.children.find((c) => c.slugSegment === "04_Knowledge")
+    if (knowledgeNode && knowledgeNode.isFolder) {
+      trie.children = [
+        ...trie.children.filter((c) => c !== knowledgeNode),
+        ...knowledgeNode.children,
+      ]
+    }
+
     // Get folder paths for state management
     const folderPaths = trie.getFolderPaths()
     currentExplorerState = folderPaths.map((path) => {

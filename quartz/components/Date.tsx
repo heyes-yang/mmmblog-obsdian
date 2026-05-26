@@ -1,3 +1,14 @@
+/* ==========================================================================
+   Date — 日期格式化工具
+   ==========================================================================
+   不独立渲染，被 ContentMeta / PageList / RecentNotes 等组件调用
+   功能：格式化日期显示，从 Frontmatter 中读取日期
+
+   配置：
+   - 日期源由 quartz.config.ts 中的 defaultDateType 决定
+     ("created" | "modified" | "published")
+   - 日期格式由 formatDate 函数控制（可修改 toLocaleDateString 的参数）
+   ========================================================================== */
 import { GlobalConfiguration } from "../cfg"
 import { ValidLocale } from "../i18n"
 import { QuartzPluginData } from "../plugins/vfile"

@@ -1,3 +1,13 @@
+/* ==========================================================================
+   Backlinks — 反向链接列表
+   ==========================================================================
+   渲染位置：右侧栏底部（right）
+   功能：显示有哪些其他文章链接到当前页面
+
+   配置项（在 quartz.layout.ts 中设置）：
+   - hideWhenEmpty: true  → 没有反向链接时隐藏整个组件
+                    false → 没有反向链接时显示"无反向链接"
+   ========================================================================== */
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import style from "./styles/backlinks.scss"
 import { resolveRelative, simplifySlug } from "../util/path"

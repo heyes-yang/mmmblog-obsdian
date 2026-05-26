@@ -16,8 +16,8 @@ const config: QuartzConfig = {
       provider: "plausible",
     },
     locale: "zh-CN",
-    baseUrl: "momomian.mmmblog",
-    ignorePatterns: ["private", "templates", ".obsidian"],
+    baseUrl: "momomian.online",
+    ignorePatterns: ["private", "templates", ".obsidian", "语录.md"],
     defaultDateType: "modified",
     theme: {
       fontOrigin: "googleFonts",

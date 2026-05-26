@@ -1,3 +1,10 @@
+/* ==========================================================================
+   DesktopOnly — 桌面端仅显示包装器
+   ==========================================================================
+   功能：包裹一个组件，使其仅在桌面端（≥1200px）显示，移动端隐藏
+   使用示例（在 quartz.layout.ts 中）：
+   Component.DesktopOnly(Component.TableOfContents())
+   ========================================================================== */
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 
 export default ((component: QuartzComponent) => {

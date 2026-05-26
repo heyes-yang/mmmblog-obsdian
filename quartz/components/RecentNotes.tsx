@@ -1,3 +1,17 @@
+/* ==========================================================================
+   RecentNotes — 最新文章列表
+   ==========================================================================
+   渲染位置：首页（index）的文章标题上方，beforeBody 区域
+   功能：按日期排序显示最近 N 篇文章的标题列表
+
+   配置项（在 quartz.layout.ts 中调用时设置）：
+   - title: "最新文章"       → 区域标题，不设置则使用 i18n 默认值
+   - limit: 5                → 显示几篇文章
+   - showTags: false         → 是否显示标签
+   - linkToMore: false       → "查看更多"链接地址（SimpleSlug 或 false）
+   - filter: (f) => true     → 过滤函数（例如只显示某文件夹的文章）
+   - sort: byDateAndAlphabetical(cfg) → 排序函数
+   ========================================================================== */
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { FullSlug, SimpleSlug, resolveRelative } from "../util/path"
 import { QuartzPluginData } from "../plugins/vfile"

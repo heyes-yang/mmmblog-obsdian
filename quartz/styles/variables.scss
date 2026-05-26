@@ -1,12 +1,16 @@
 @use "sass:map";
 
-/**
- * Layout breakpoints
- * $mobile: screen width below this value will use mobile styles
- * $desktop: screen width above this value will use desktop styles
- * Screen width between $mobile and $desktop width will use the tablet layout.
- * assuming mobile < desktop
- */
+/* ==========================================================================
+   布局断点与网格配置
+   ==========================================================================
+   修改指引：
+   - $breakpoints 控制响应式断点（mobile: 手机, desktop: 桌面）
+   - $sidePanelWidth: 左右侧栏宽度（默认 320px）
+   - $topSpacing: 侧边栏和页头上方留白（默认 6rem，约 96px）
+     调整此值可改变侧边栏内容与页面顶部的距离
+   - 三套网格（mobileGrid/tabletGrid/desktopGrid）分别对应三个断点
+     修改 templateAreas 可以重排页面各区块的上下左右顺序
+   ========================================================================== */
 $breakpoints: (
   mobile: 800px,
   desktop: 1200px,
@@ -17,12 +21,13 @@ $tablet: "(min-width: #{map.get($breakpoints, mobile)}) and (max-width: #{map.ge
 $desktop: "(min-width: #{map.get($breakpoints, desktop)})";
 
 $pageWidth: #{map.get($breakpoints, mobile)};
-$sidePanelWidth: 320px; //380px;
-$topSpacing: 6rem;
+$sidePanelWidth: 380px;   /* 左右侧栏宽度。增大 = 更宽的侧栏，减小 = 更多留给正文的空间 */
+$topSpacing: 6rem;        /* 顶部留白。若调整了语录条高度，可能需要同步减小此值 */
 $boldWeight: 700;
 $semiBoldWeight: 600;
 $normalWeight: 400;
 
+/* 手机端网格（单列，上下排列） */
 $mobileGrid: (
   templateRows: "auto auto auto auto auto",
   templateColumns: "auto",
@@ -35,6 +40,8 @@ $mobileGrid: (
       "grid-sidebar-right"\
       "grid-footer"',
 );
+
+/* 平板端网格（侧栏固定在左，内容在右） */
 $tabletGrid: (
   templateRows: "auto auto auto auto",
   templateColumns: "#{$sidePanelWidth} auto",
@@ -46,9 +53,11 @@ $tabletGrid: (
       "grid-sidebar-left grid-sidebar-right"\
       "grid-sidebar-left grid-footer"',
 );
+
+/* 桌面端网格（三栏：左栏 | 中间内容 | 右栏） */
 $desktopGrid: (
-  templateRows: "auto auto auto",
-  templateColumns: "#{$sidePanelWidth} auto #{$sidePanelWidth}",
+  templateRows: "auto auto auto",                    /* 三行：页头 | 正文 | 页脚 */
+  templateColumns: "#{$sidePanelWidth} auto #{$sidePanelWidth}",  /* 三列：左栏 | 中间 | 右栏 */
   rowGap: "5px",
   columnGap: "5px",
   templateAreas:

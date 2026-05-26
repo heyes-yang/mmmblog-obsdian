@@ -1,3 +1,10 @@
+/* ==========================================================================
+   PageList — 文章列表（内部组件，被 RecentNotes 和列表页调用）
+   ==========================================================================
+   功能：渲染一组文章的标题 + 日期 + 标签列表
+         提供了两种排序函数供其他组件使用
+   注意：一般不直接使用，被 RecentNotes / FolderContent / TagContent 内部调用
+   ========================================================================== */
 import { FullSlug, isFolderPath, resolveRelative } from "../util/path"
 import { QuartzPluginData } from "../plugins/vfile"
 import { Date, getDate } from "./Date"

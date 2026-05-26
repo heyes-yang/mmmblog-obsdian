@@ -1,3 +1,10 @@
+/* ==========================================================================
+   TagList — 文章标签列表
+   ==========================================================================
+   渲染位置：.page-header > .popover-hint（文章标题下方，beforeBody）
+   功能：从 Frontmatter 中读取 tags，渲染为可点击的标签列表
+   配置：无参数，标签在 Markdown 文件的 Frontmatter 中设置
+   ========================================================================== */
 import { FullSlug, resolveRelative } from "../util/path"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
